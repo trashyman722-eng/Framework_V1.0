@@ -92,23 +92,23 @@ NFC: Tag reading/writing (PN532)
 
 RFID: Card reading (RDM6300)
 
-Performance
-Metric	Expected
+## Performance
+### Metric	Expected
 Idle Memory	40-60 MB
 Peak Memory	<300 MB
 Idle CPU	5-10%
 Boot Time	15-20s
 Uptime	>30 days
-Troubleshooting
-Service won't start
+## Troubleshooting
+### Service won't start
 bash
 sudo journalctl -u savage -n 50
-Hardware not detected
+### Hardware not detected
 bash
 sudo i2cdetect -y 1  # Check I2C devices
 ls -la /dev/ttyUSB0   # Check UART
 ls -la /dev/spidev*   # Check SPI
-High memory usage
+### High memory usage
 bash
 ps aux | grep node
 # If >300MB, service will auto-restart
