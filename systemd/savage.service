@@ -1,0 +1,45 @@
+[Unit]
+Description=SAVAGE Framework - Embedded Cybersecurity Platform
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/opt/savage-framework
+
+# Environment
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=SAVAGE_DATA_DIR=/opt/savage-framework/data
+Environment=MAX_MEMORY_MB=300
+
+# Resource limits
+MemoryLimit=300M
+CPUQuota=80%
+LimitNOFILE=65535
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/savage-framework/data
+
+# Start command
+ExecStart=/usr/bin/node --max-old-space-size=256 dist/server.js
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10
+
+# Watchdog
+WatchdogSec=30s
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=savage
+
+[Install]
+WantedBy=multi-user.target
